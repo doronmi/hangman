@@ -2,9 +2,11 @@
 module AppMethods
   def welcome_player
     clear_screen
-    puts "\nWelcome to Hangmann!!!"
-    puts "In this game you have #{MAX_FAILURES} chances to guess the correct word."
+    puts "\nWelcome to Hangman !!!"
+    puts "\nIn this game you have #{MAX_FAILURES} chances to guess the correct word."
     puts "You can save and exit the game at any point by guessing '0'."
+    print "Hit Enter to continue... "
+    gets
   end
 
   def player_wants_another_game?
@@ -36,7 +38,7 @@ module AppMethods
   def load_saved_game_state(path)
     # load the state
     serialized_state = File.read(path)
-    game_state = YAML::load(serialized_state)
+    game_state = YAML.load(serialized_state)
     @player.failures = game_state[:failures]
     @game = Game.new(game_state[:target_word], game_state[:current_guess], game_state[:used_letters])
   end
@@ -51,6 +53,15 @@ module AppMethods
     serialized_state = YAML.dump(game_state)
     File.write(path,serialized_state)
   end
+
+  def tell_player_he_won
+    puts "That's it! the word was #{@game.target_word_array.join("")}"
+  end
+
+  def tell_player_he_lost
+    puts "Oh no, last chance is gone and game is over. The word was #{@game.target_word_array.join("")}"
+  end
+
 
   def clear_screen
     if Gem.win_platform?
