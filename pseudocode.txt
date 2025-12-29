@@ -1,0 +1,87 @@
+Assignment
+-----------
+You will be building a command line Hangman game where one player plays against the computer, but a bit more advanced.
+
+Download the google-10000-english-no-swears.txt dictionary file from the first20hours GitHub repository google-10000-english.
+When a new game is started, your script should load in the dictionary and randomly select a word between 5 and 12 characters long for the secret word.
+You don’t need to draw an actual stick figure (though you can if you want to!), but do display some sort of count so the player knows how many more incorrect guesses they have before the game ends. You should also display which correct letters have already been chosen (and their position in the word, e.g. _ r o g r a _ _ i n g) and which incorrect letters have already been chosen.
+Every turn, allow the player to make a guess of a letter. It should be case insensitive. Update the display to reflect whether the letter was correct or incorrect. If out of guesses, the player should lose.
+Now implement the functionality where, at the start of any turn, instead of making a guess the player should also have the option to save the game. Remember what you learned about serializing objects.
+When the program first loads, add in an option that allows you to open one of your saved games, which should jump you exactly back to where you were when you saved. Play on!
+
+
+Classes
+-------
+
+Player
+    const
+    vars
+        failures
+    methods
+        initialize
+           failures=0
+
+Game
+    include
+
+    const
+        DIC_FILE = "/hangman/google-10000-english-no-swears.txt"
+        MAX_FAILURES = 7
+
+    vars
+        dictionary
+        target_word
+        word_length
+        current_guess array of chars
+        guessed_letter
+        used_letters
+
+    methods
+        initialize
+            dictionary = load_dictionary
+            target_word = select_word
+            word_length = target_word.legth
+            initialize current guess
+
+        load_dictionary
+        select_word
+        ask_player_guess
+            0 to save the game
+            validate not already in used letters
+        evaluate_guess
+        draw
+
+
+AppMethods module
+    another_game?
+        Ask player if he want to play again
+    load_saved?
+        Ask player if he wants to load the saved game
+    load_saved_game
+    save_game(Location)
+
+
+
+Game Flow
+---------
+    const
+        SAVED_GAME_LOCATION
+
+    Initialize
+        new player
+        another_game= true
+
+    play
+        while another_game?
+            if load_saved? game=load_saved_game, else game=Game.new
+            until failures=MAX_FAILURES
+                game.draw
+                game.guessed_letter = game.ask_player_guess (get a letter)
+                if guessed letter is 0, save_game(SAVED_GAME_LOCATION) and exit
+                game.evaluate_guess
+                    if miss
+                        increase failures
+                        tell user no match and try again
+                    else
+                        update guessed word
+                        tell user success and try again
